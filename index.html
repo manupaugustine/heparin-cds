@@ -42,11 +42,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-se
 
 /* ── INPUT CARDS ── */
 .card{background:#fff;border-radius:14px;overflow:hidden;margin-bottom:14px;box-shadow:0 2px 8px rgba(10,46,92,0.08);}
-.card-row{display:flex;align-items:center;min-height:56px;padding:10px 16px;border-bottom:0.5px solid #EBF2F9;}
+.card-row{display:flex;align-items:center;min-height:56px;padding:10px 16px;border-bottom:0.5px solid #EBF2F9;cursor:pointer;}
 .card-row:last-child{border-bottom:none;}
 .row-lbl{flex:1;font-size:16px;color:#1C1C1E;line-height:1.35;}
 .row-lbl span{display:block;font-size:12px;color:#7F8C8D;margin-top:2px;}
-.row-inp{border:none;outline:none;font-size:18px;font-weight:600;color:#0A2E5C;text-align:right;background:transparent;width:110px;padding:4px 0;-webkit-appearance:none;appearance:none;}
+.row-inp{border:none;outline:none;font-size:18px;font-weight:600;color:#0A2E5C;text-align:right;background:transparent;width:120px;padding:8px 0;min-height:44px;-webkit-appearance:none;appearance:none;cursor:text;}
 .row-inp::placeholder{color:#BDC3C7;font-weight:400;font-size:16px;}
 .row-inp:focus{color:#1A5276;}
 .row-sel{width:100%;padding:15px 16px;font-size:16px;color:#1C1C1E;background:#fff;border:none;border-bottom:0.5px solid #EBF2F9;outline:none;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23AEC6CF' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px;}
@@ -83,6 +83,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-se
 .rc-val{font-size:19px;font-weight:800;line-height:1.15;}
 .rc.navy .rc-val{color:#0A2E5C;}.rc.teal .rc-val{color:#0E6655;}.rc.amber .rc-val{color:#784212;}.rc.red .rc-val{color:#7B241C;}.rc.green .rc-val{color:#1A5C2A;}.rc.gray .rc-val{color:#424949;}.rc.orange .rc-val{color:#7E3200;}
 .rc-sub{font-size:11px;margin-top:4px;line-height:1.4;}
+.pump-val{display:inline-block;background:linear-gradient(135deg,#0A2E5C,#1A5276);color:#fff;font-size:20px;font-weight:800;padding:6px 12px;border-radius:8px;margin-bottom:4px;letter-spacing:0.01em;}
+.pump-unit{font-size:13px;font-weight:700;opacity:0.85;margin-left:2px;}
+.secondary-val{font-size:12px;color:#566573;margin-top:3px;}
 .rc.navy .rc-sub{color:#1F618D;}.rc.teal .rc-sub{color:#148F77;}.rc.amber .rc-sub{color:#A04000;}.rc.red .rc-sub{color:#A93226;}.rc.green .rc-sub{color:#1E8449;}.rc.gray .rc-sub{color:#717D7E;}.rc.orange .rc-sub{color:#935116;}
 
 /* wide result card */
@@ -90,7 +93,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-se
 .rc-wide::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;}
 .rc-wide.amber{background:linear-gradient(135deg,#FEF9E7,#FDEBD0);}.rc-wide.amber::before{background:linear-gradient(90deg,#D35400,#F39C12);}
 .rc-wide.amber .rc-lbl{color:#935116;font-size:10px;font-weight:800;letter-spacing:0.08em;margin-bottom:6px;margin-top:4px;}
-.rc-wide.amber .rc-val{color:#784212;font-size:19px;font-weight:800;}
+.rc-wide.amber .rc-val{color:#784212;font-size:14px;font-weight:700;}
 .rc-wide.amber .rc-sub{color:#A04000;font-size:12px;margin-top:4px;line-height:1.45;}
 
 /* steps */
@@ -181,9 +184,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-se
     Patient Details
   </div>
   <div class="card">
-    <div class="card-row">
+    <div class="card-row" onclick="document.getElementById('iw').focus()">
       <div class="row-lbl">Body Weight <span>kilograms (kg)</span></div>
-      <input class="row-inp" type="number" id="iw" placeholder="e.g. 80" min="1" max="400" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false">
+      <input class="row-inp" type="text" id="iw" placeholder="e.g. 80" inputmode="decimal" pattern="[0-9]*" autocomplete="off" autocorrect="off" spellcheck="false">
     </div>
   </div>
 
@@ -196,7 +199,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-se
       <option value="" disabled selected>Select indication...</option>
       <option value="acs">ACS / NSTEMI / STEMI</option>
       <option value="acs_t">ACS with thrombolytic agent</option>
-      <option value="warf">Warfarin replacement</option>
       <option value="pe">PE / DVT treatment</option>
     </select>
   </div>
@@ -216,34 +218,29 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-se
     Patient Details
   </div>
   <div class="card">
-    <div class="card-row">
+    <div class="card-row" onclick="document.getElementById('ow').focus()">
       <div class="row-lbl">Body Weight <span>kg &mdash; LOCKED after commencement</span></div>
-      <input class="row-inp" type="number" id="ow" placeholder="e.g. 80" min="1" max="400" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false">
+      <input class="row-inp" type="text" id="ow" placeholder="e.g. 80" inputmode="decimal" pattern="[0-9]*" autocomplete="off" autocorrect="off" spellcheck="false">
     </div>
-    <div class="card-row">
+    <div class="card-row" onclick="document.getElementById('or_').focus()">
       <div class="row-lbl">Current Rate <span>units/kg/hr</span></div>
-      <input class="row-inp" type="number" id="or_" placeholder="e.g. 12" min="0" max="30" step="0.5" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false">
+      <input class="row-inp" type="text" id="or_" placeholder="e.g. 12" inputmode="decimal" pattern="[0-9.]*" autocomplete="off" autocorrect="off" spellcheck="false">
     </div>
-    <div class="card-row">
+    <div class="card-row" onclick="document.getElementById('oa').focus()">
       <div class="row-lbl">APTT Result <span>seconds</span></div>
-      <input class="row-inp" type="number" id="oa" placeholder="e.g. 75" min="0" max="999" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false">
+      <input class="row-inp" type="text" id="oa" placeholder="e.g. 75" inputmode="decimal" pattern="[0-9]*" autocomplete="off" autocorrect="off" spellcheck="false">
     </div>
   </div>
 
   <div class="sec-lbl">
     <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-    Indication &amp; Duration
+    Indication
   </div>
   <div class="card">
     <select class="row-sel ph" id="oi" onchange="this.classList.toggle('ph',this.value==='')">
       <option value="" disabled selected>Select indication...</option>
-      <option value="acs">ACS / NSTEMI / STEMI / Warfarin replacement</option>
+      <option value="acs">ACS / NSTEMI / STEMI</option>
       <option value="pe">PE / DVT treatment</option>
-    </select>
-    <select class="row-sel ph" id="ot" onchange="this.classList.toggle('ph',this.value==='')">
-      <option value="" disabled selected>Infusion duration...</option>
-      <option value="f">Less than 24 hrs &mdash; first APTT checks</option>
-      <option value="s">24+ hrs &mdash; 2 consecutive in-range APTTs achieved</option>
     </select>
   </div>
 
@@ -306,12 +303,12 @@ function doInitial(){
   if(!ind){show('ri',alDanger('Please select a clinical indication.')); return;}
 
   var bPer,maxB,rPer,maxR,maxMl,tgt;
-  if(ind==='acs'||ind==='warf'){bPer=60;maxB=5000;rPer=12;maxR=1000;maxMl=2.0;tgt='65&ndash;90';}
+  if(ind==='acs'){bPer=60;maxB=5000;rPer=12;maxR=1000;maxMl=2.0;tgt='65&ndash;90';}
   else if(ind==='acs_t')       {bPer=60;maxB=4000;rPer=12;maxR=1000;maxMl=2.0;tgt='65&ndash;90';}
   else                          {bPer=80;maxB=8000;rPer=18;maxR=1500;maxMl=3.0;tgt='65&ndash;100';}
 
   var bRaw=w*bPer, bolus=Math.min(Math.round(bRaw),maxB), bCap=bRaw>maxB;
-  var rRaw=w*rPer, rCap=rRaw>maxR, fR=Math.min(rRaw,maxR), fMl=ml(fR);
+  var rRaw=w*rPer, rCap=rRaw>maxR, fR=Math.min(rRaw,maxR), fMl=ml(fR), effRPer=(fR/w).toFixed(2);
 
   var h='';
   if(rCap){
@@ -321,16 +318,16 @@ function doInitial(){
   h+=divider('Calculated Doses');
   h+='<div class="grid2">';
   h+='<div class="rc navy"><div class="rc-lbl">&#128138; BOLUS DOSE</div><div class="rc-val">'+f(bolus)+'<span style="font-size:13px;font-weight:600"> u</span></div><div class="rc-sub">'+bPer+' u/kg &times; '+w+' kg'+(bCap?'<br><b>Max '+f(maxB)+' u applied</b>':'')+'</div></div>';
-  h+='<div class="rc '+(rCap?'orange':'navy')+'"><div class="rc-lbl">&#128200; INFUSION RATE</div><div class="rc-val">'+f(fR)+'<span style="font-size:13px;font-weight:600"> u/hr</span></div><div class="rc-sub">'+fMl+' mL/hr'+(rCap?'<br><b>MAX cap applied</b>':'<br>'+rPer+' u/kg/hr &times; '+w+' kg')+'</div></div>';
+  h+='<div class="rc '+(rCap?'orange':'navy')+'"><div class="rc-lbl">&#128200; INFUSION RATE</div><div class="rc-val"><span class="pump-val" style="'+(rCap?'background:linear-gradient(135deg,#C07800,#E67E22);':'')+'">'+effRPer+'<span class="pump-unit">u/kg/hr</span></span></div><div class="rc-sub">'+f(fR)+' u/hr &nbsp;&middot;&nbsp; '+fMl+' mL/hr'+(rCap?'<br><b>MAX cap applied ('+rPer+' u/kg/hr &times; '+w+' kg = '+f(rRaw)+' u/hr)</b>':'')+'</div></div>';
   h+='</div>';
 
   h+=divider('Pump Programming Steps');
   h+='<div class="steps">';
   h+=srow(1,'<b>Administer bolus:</b> Enter <b>'+f(bolus)+' units</b> via the BOL function on the B.Braun Perfusor&reg; Space pump while infusion is running.');
   if(rCap){
-    h+=srow(2,'<b>Set rate &mdash; MAX CAP:</b> Enter <b>'+fMl+' mL/hr</b> directly on the pump (= '+f(fR)+' u/hr). Do NOT enter '+rPer+' u/kg/hr &mdash; this exceeds the '+maxMl+' mL/hr maximum for this indication.');
+    h+=srow(2,'<b>Set rate &mdash; MAX CAP APPLIES:</b> Enter <b>'+effRPer+' u/kg/hr</b> on the pump (capped at '+f(fR)+' u/hr &middot; '+fMl+' mL/hr). The weight-based rate of '+rPer+' u/kg/hr would give '+f(rRaw)+' u/hr which exceeds the '+maxMl+' mL/hr maximum.');
   } else {
-    h+=srow(2,'<b>Set infusion rate:</b> Enter <b>'+rPer+' u/kg/hr</b> in the pump drug library &mdash; pump will display <b>'+fMl+' mL/hr</b> ('+f(fR)+' u/hr). Confirm display does not exceed '+maxMl+' mL/hr.');
+    h+=srow(2,'<b>Set infusion rate:</b> Enter <b>'+effRPer+' u/kg/hr</b> in the pump drug library &mdash; pump will display <b>'+fMl+' mL/hr</b> ('+f(fR)+' u/hr). Confirm display does not exceed '+maxMl+' mL/hr.');
   }
   h+=srow(3,'<b>Independent double-check:</b> Second RN independently verifies patient ID, drug, concentration, weight entered, dose, and mL/hr displayed. Both nurses sign the medication record.');
   h+='</div>';
@@ -346,45 +343,43 @@ function doOngoing(){
   var cur=parseFloat(document.getElementById('or_').value);
   var apt=parseFloat(document.getElementById('oa').value);
   var ind=document.getElementById('oi').value;
-  var tim=document.getElementById('ot').value;
 
   var miss=[];
   if(!w||w<=0)   miss.push('patient weight');
   if(isNaN(cur)) miss.push('current infusion rate');
   if(isNaN(apt)) miss.push('APTT result');
   if(!ind)       miss.push('indication');
-  if(!tim)       miss.push('infusion duration');
   if(miss.length){show('ro',alDanger('Please enter: <b>'+miss.join(', ')+'</b>.')); return;}
 
-  var maxB,maxR,maxMl,tgt,bolus=0,wh=0,chg=0,nxt='',act='',sts='';
+  var maxB,tgt,bolus=0,wh=0,chg=0,nxt='',act='',sts='';
 
   if(ind==='acs'){
-    maxB=5000;maxR=1000;maxMl=2.0;tgt='65&ndash;90';
+    maxB=5000;tgt='65&ndash;90';
     if     (apt<50)   {bolus=Math.min(Math.round(w*60),maxB);chg=3;act='up';nxt='4&ndash;6 hours';sts='sub';}
     else if(apt<=64)  {chg=2;act='up';nxt='4&ndash;6 hours';sts='sub';}
-    else if(apt<=90)  {act='nc';nxt=tim==='s'?'Next morning (within 24 hours)':'4&ndash;6 hours';sts='tgt';}
+    else if(apt<=90)  {act='nc';nxt='4&ndash;6 hours';sts='tgt';}
     else if(apt<=110) {chg=1;act='dn';nxt='4&ndash;6 hours';sts='sup';}
     else if(apt<=130) {wh=30;chg=2;act='dn';nxt='4&ndash;6 hours';sts='sup';}
     else if(apt<=200) {wh=60;chg=3;act='dn';nxt='4&ndash;6 hours';sts='sup';}
     else              {sts='crit';}
   } else {
-    maxB=8000;maxR=1500;maxMl=3.0;tgt='65&ndash;100';
+    maxB=8000;tgt='65&ndash;100';
     if     (apt<50)   {bolus=Math.min(Math.round(w*80),maxB);chg=4;act='up';nxt='4&ndash;6 hours';sts='sub';}
     else if(apt<=64)  {bolus=Math.min(Math.round(w*40),maxB);chg=2;act='up';nxt='4&ndash;6 hours';sts='sub';}
-    else if(apt<=100) {act='nc';nxt=tim==='s'?'Next morning (within 24 hours)':'4&ndash;6 hours';sts='tgt';}
+    else if(apt<=100) {act='nc';nxt='4&ndash;6 hours';sts='tgt';}
     else if(apt<=120) {chg=2;act='dn';nxt='4&ndash;6 hours';sts='sup';}
     else if(apt<=200) {wh=60;chg=3;act='dn';nxt='4&ndash;6 hours';sts='sup';}
     else              {sts='crit';}
   }
 
   var nPer=act==='up'?cur+chg:act==='dn'?Math.max(0,cur-chg):cur;
-  var nRaw=w*nPer, nCap=nRaw>maxR, fN=Math.min(nRaw,maxR), nMl=ml(fN);
+  var fN=w*nPer, nMl=ml(fN);
 
   var h='';
 
   /* CRITICAL */
   if(sts==='crit'){
-    var rP=Math.max(0,cur-3), rR=Math.min(w*rP,maxR), rMl=ml(rR);
+    var rP=Math.max(0,cur-3), rR=w*rP, rMl=ml(rR);
     h+=alDanger('<b>STOP infusion immediately.</b> APTT &gt; 200 seconds. Check patient for active bleeding. Contact medical registrar immediately. Do not restart until reviewed by MO.');
     h+=divider('Emergency Actions');
     h+='<div class="steps">';
@@ -402,16 +397,12 @@ function doOngoing(){
     h+=divider('APTT Assessment');
     h+='<div class="grid2">';
     h+='<div class="rc green"><div class="rc-lbl">&#9989; APTT STATUS</div><div class="rc-val">In Range</div><div class="rc-sub">Target '+tgt+' sec</div></div>';
-    h+='<div class="rc teal"><div class="rc-lbl">&#128200; CURRENT RATE</div><div class="rc-val">No change</div><div class="rc-sub">'+f(cU)+' u/hr<br>'+ml(cU)+' mL/hr</div></div>';
+    h+='<div class="rc teal"><div class="rc-lbl">&#128200; CURRENT RATE</div><div class="rc-val"><span class="pump-val">'+cur+'<span class="pump-unit">u/kg/hr</span></span></div><div class="rc-sub">No change &nbsp;&middot;&nbsp; '+f(cU)+' u/hr &nbsp;&middot;&nbsp; '+ml(cU)+' mL/hr</div></div>';
     h+='</div>';
     h+=divider('Actions');
     h+='<div class="steps">';
     h+=srow(1,'Maintain current rate of <b>'+cur+' u/kg/hr</b> ('+f(cU)+' u/hr &middot; '+ml(cU)+' mL/hr). No bolus required.');
-    if(tim==='s'){
-      h+=srow(2,'2 consecutive in-range results achieved &mdash; next APTT due <b>next morning (within 24 hours)</b>. Continue daily platelet monitoring.');
-    } else {
-      h+=srow(2,'First in-range result &mdash; repeat APTT in <b>4&ndash;6 hours</b>. Once 2 consecutive results are in range, reduce to 24-hourly monitoring.');
-    }
+    h+=srow(2,'Repeat APTT in <b>4&ndash;6 hours</b>. Once 2 consecutive results are in range, monitoring can reduce to 24-hourly.');
     h+='</div>';
     h+=alSuccess('APTT is within the therapeutic target range of '+tgt+' seconds. Continue current management.');
     show('ro',h); return;
@@ -429,14 +420,13 @@ function doOngoing(){
       h+='<div class="rc gray"><div class="rc-lbl">&#128138; BOLUS DOSE</div><div class="rc-val">None</div><div class="rc-sub">No bolus for APTT 50&ndash;64 sec (ACS nomogram)</div></div>';
     }
     h+='</div>';
-    if(nCap){h+=alCaution('<b>Maximum rate applied.</b> '+nPer+' u/kg/hr &times; '+w+' kg = '+f(nRaw)+' u/hr exceeds '+f(maxR)+' u/hr cap. Rate capped at '+f(fN)+' u/hr.');}
     h+=divider('New Infusion Rate');
-    h+='<div class="rc-wide amber"><div class="rc-lbl">&#8593; NEW RATE</div><div class="rc-val">'+f(fN)+' u/hr &nbsp;&middot;&nbsp; '+nMl+' mL/hr</div><div class="rc-sub">('+cur+' + '+chg+') u/kg/hr = <b>'+nPer+' u/kg/hr</b> &times; '+w+' kg'+(nCap?' &mdash; capped at '+f(maxR)+' u/hr':'')+'</div></div>';
+    h+='<div class="rc-wide amber"><div class="rc-lbl">&#8593; NEW RATE &mdash; ENTER ON PUMP</div><div class="rc-val"><span class="pump-val" style="background:linear-gradient(135deg,#C07800,#E67E22);">'+nPer+'<span class="pump-unit">u/kg/hr</span></span></div><div class="rc-sub">('+cur+' + '+chg+') = '+nPer+' u/kg/hr &times; '+w+' kg<br>= '+f(fN)+' u/hr &nbsp;&middot;&nbsp; '+nMl+' mL/hr</div></div>';
     h+=divider('Actions');
     h+='<div class="steps">';
     var s=1;
     if(bolus>0) h+=srow(s++,'<b>Administer bolus:</b> <b>'+f(bolus)+' units</b> via BOL function while infusion is running. No withhold required.');
-    h+=srow(s++,'<b>Increase rate</b> to <b>'+nPer+' u/kg/hr</b> in pump drug library &mdash; pump will display <b>'+nMl+' mL/hr</b> ('+f(fN)+' u/hr).'+(nCap?' <b>Confirm pump does not exceed '+maxMl+' mL/hr.</b>':''));
+    h+=srow(s++,'<b>Increase rate</b> to <b>'+nPer+' u/kg/hr</b> in pump drug library &mdash; pump will display <b>'+nMl+' mL/hr</b> ('+f(fN)+' u/hr).');
     h+=srow(s++,'<b>Independent double-check</b> of new rate with second RN before resuming.');
     h+=srow(s,'Document rate change in ieMR. Repeat APTT in <b>'+nxt+'</b>.');
     h+='</div>';
@@ -454,7 +444,7 @@ function doOngoing(){
     }
     h+='</div>';
     h+=divider('New Infusion Rate');
-    h+='<div class="rc-wide amber"><div class="rc-lbl">&#8595; NEW RATE</div><div class="rc-val">'+f(fN)+' u/hr &nbsp;&middot;&nbsp; '+nMl+' mL/hr</div><div class="rc-sub">('+cur+' &minus; '+chg+') u/kg/hr = <b>'+nPer+' u/kg/hr</b> &times; '+w+' kg. No bolus required.</div></div>';
+    h+='<div class="rc-wide amber"><div class="rc-lbl">&#8595; NEW RATE &mdash; ENTER ON PUMP</div><div class="rc-val"><span class="pump-val" style="background:linear-gradient(135deg,#C07800,#E67E22);">'+nPer+'<span class="pump-unit">u/kg/hr</span></span></div><div class="rc-sub">('+cur+' &minus; '+chg+') = '+nPer+' u/kg/hr &times; '+w+' kg<br>= '+f(fN)+' u/hr &nbsp;&middot;&nbsp; '+nMl+' mL/hr. No bolus required.</div></div>';
     h+=divider('Actions');
     h+='<div class="steps">';
     var s=1;
@@ -465,11 +455,8 @@ function doOngoing(){
     h+='</div>';
   }
 
-  if(sts!=='crit'&&tim==='f'&&sts!=='tgt'){
+  if(sts!=='crit'&&sts!=='tgt'){
     h+=alInfo('If APTT is not within target range within <b>24 hours</b> of commencing &mdash; seek senior medical advice immediately.');
-  }
-  if(nPer>=24&&act==='up'){
-    h+=alDanger('New rate &ge; 24 u/kg/hr. Pump will block rates above 26 u/kg/hr. <b>Seek Haematology advice</b> before exceeding this limit.');
   }
 
   show('ro',h);
